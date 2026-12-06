@@ -66,3 +66,7 @@ end
 
 # Unmanaged, machine-local config: extra PATHs, shell integrations not in nixpkgs, ...
 test -f $__fish_config_dir/config.local.fish; and source $__fish_config_dir/config.local.fish
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/poyehchen/.local/bin" $PATH

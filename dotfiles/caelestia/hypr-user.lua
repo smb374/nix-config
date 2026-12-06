@@ -30,6 +30,10 @@ hl.bind("SUPER + mouse_right", hl.dsp.layout("focus r"))
 hl.bind("SUPER + SHIFT + mouse_up", hl.dsp.layout("focus l"))
 hl.bind("SUPER + SHIFT + mouse_down", hl.dsp.layout("focus r"))
 
+-- Toggle floating on the focused window.
+hl.unbind("SUPER + SHIFT + F")
+hl.bind("SUPER + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
+
 -- Screenshots with grim, replacing the dots' shell UI (its save button does not work).
 -- `pick` is shell code that sets grim's arguments with `set --`, or exits to cancel.
 -- Each shot is saved to ~/Pictures/Screenshots/<date>.<kind>.png and copied to the clipboard.

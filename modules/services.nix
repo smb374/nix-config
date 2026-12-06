@@ -138,7 +138,7 @@
       # getent ahostsv6 release-assets.githubusercontent.com returns a native
       # address instead of ::ffff:185.199.108.133.
       user_rules =
-        lib.concatMap
+        (lib.concatMap
           (
             host:
             map (addr: "||${host}^$dnstype=AAAA,dnsrewrite=NOERROR;AAAA;${addr}") [
@@ -155,7 +155,9 @@
             "gist.githubusercontent.com"
             "private-user-images.githubusercontent.com"
             "camo.githubusercontent.com"
-          ];
+          ]) ++ [
+          "@@||largosoft.co.kr^"
+        ];
     };
   };
   # NetworkManager stops writing DHCP-provided DNS; resolv.conf points at AdGuard Home.

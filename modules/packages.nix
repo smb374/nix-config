@@ -185,6 +185,8 @@
     protonup-rs
     gnumake
     lsof
+    hotspot
+    samply
 
     (hunspell.withDicts (
       dicts: with dicts; [

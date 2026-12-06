@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   hardware.bluetooth = {
     enable = true;
@@ -43,5 +43,9 @@
     exfatprogs
     tpm2-tools
     yubikey-manager
+    perf
+    perf-tools
   ];
+
+  boot.kernel.sysctl."kernel.perf_event_paranoid" = -1;
 }
