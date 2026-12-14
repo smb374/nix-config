@@ -37,15 +37,5 @@
 
   services.udisks2.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    amdgpu_top
-    ddcutil
-    exfatprogs
-    tpm2-tools
-    yubikey-manager
-    perf
-    perf-tools
-  ];
-
   boot.kernel.sysctl."kernel.perf_event_paranoid" = -1;
 }

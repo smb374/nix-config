@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -13,12 +12,6 @@
   };
   # Resolve short image names (e.g. `podman pull alpine`) against Docker Hub.
   virtualisation.containers.registries.settings.unqualified-search-registries = [ "docker.io" ];
-  environment.systemPackages = [
-    pkgs.podman-compose
-    pkgs.wl-clipboard # Waydroid clipboard sharing
-    # ARM translation (libhoudini/libndk): run `sudo waydroid_script`.
-    inputs.waydroid-script.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
 
   virtualisation.waydroid = {
     enable = true;
@@ -33,7 +26,10 @@
 
   services.flatpak = {
     enable = true;
-    packages = [ "org.freedownloadmanager.Manager" ];
+    packages = [
+      "org.freedownloadmanager.Manager"
+      "org.libretro.RetroArch"
+    ];
   };
   # User service: a system service has no access to the user's PipeWire session.
   systemd.user.services.squeezelite = {
@@ -155,7 +151,9 @@
             "gist.githubusercontent.com"
             "private-user-images.githubusercontent.com"
             "camo.githubusercontent.com"
-          ]) ++ [
+          ]
+        )
+        ++ [
           "@@||largosoft.co.kr^"
         ];
     };

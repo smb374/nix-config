@@ -31,6 +31,7 @@
       legcord
       obsidian
       emacs-pgtk
+      (zathura.override { plugins = with pkgs.zathuraPkgs; [ zathura_pdf_mupdf ]; })
     ];
   };
 
@@ -38,12 +39,6 @@
   hjem.users.poyehchen.imports = [ ./home ];
 
   programs.fish.enable = true;
-  # fish only reads vendor plugin dirs linked into the system profile.
-  environment.systemPackages = with pkgs.fishPlugins; [
-    pure
-    fzf-fish
-  ];
-
   programs.direnv.enable = true;
   programs.zoxide = {
     enable = true;

@@ -165,13 +165,10 @@
     iw
     playerctl
     iotop
-    nmon
     htop
     procps
     traceroute
     dnsutils
-    libnotify
-    raylib
     proton-vpn-cli
     proton-vpn
     ntfs3g
@@ -196,6 +193,42 @@
         en_US
       ]
     ))
+    poppler-utils
+    xdg-dbus-proxy
+    mise
     inputs.nix-auth.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+    # Hardware
+    amdgpu_top
+    ddcutil
+    exfatprogs
+    tpm2-tools
+    yubikey-manager
+    perf
+    perf-tools
+
+    # Desktop and theming
+    adw-gtk3
+    papirus-icon-theme
+    vanilla-dmz
+    qtengine
+    darkly
+    gearlever
+
+    # Commands the Caelestia dots run.
+    caelestia-shell
+    caelestia-cli
+    cliphist
+    trash-cli
+    gammastep
+
+    # Containers
+    podman-compose
+    # ARM translation (libhoudini/libndk): run `sudo waydroid_script`.
+    inputs.waydroid-script.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+    # fish only reads vendor plugin dirs linked into the system profile.
+    fishPlugins.pure
+    fishPlugins.fzf-fish
   ];
 }

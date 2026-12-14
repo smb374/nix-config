@@ -42,6 +42,8 @@ in
       typescript
 
       # CLI
+      fzf
+      tmux
       bat
       dua
       eza

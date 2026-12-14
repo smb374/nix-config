@@ -80,22 +80,6 @@
     NIXOS_OZONE_WL = "1";
     PROTON_ENABLE_WAYLAND=1;
   };
-  environment.systemPackages = with pkgs; [
-    adw-gtk3
-    papirus-icon-theme
-    vanilla-dmz
-    qtengine
-    darkly
-    gearlever
-
-    # Commands the Caelestia dots run.
-    caelestia-shell
-    caelestia-cli
-    cliphist
-    trash-cli
-    hyprpicker
-    gammastep
-  ];
   environment.etc."tmpfiles.d/tmp.conf".text = ''
     q /tmp 1777 root root 1d
     q /var/tmp 1777 root root 5d
@@ -121,7 +105,10 @@
     # Steam runs steamos-session-select for "Switch to Desktop". Quitting Steam ends
     # gamescope and the session, so ly shows its login screen again.
     extraPackages = [
-      (pkgs.writeShellScriptBin "steamos-session-select" "exec steam -shutdown")
+      (pkgs.writeShellScriptBin "steamos-session-select" ''
+        systemctl --user stop graphical-session.target
+        exec steam -shutdown
+      '')
     ];
     # Runs Windows tools (e.g. mod installers) inside one game's own Proton prefix.
     protontricks.enable = true;

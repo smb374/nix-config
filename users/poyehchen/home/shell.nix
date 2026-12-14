@@ -6,11 +6,6 @@
   ...
 }:
 {
-  packages = with pkgs; [
-    fzf
-    tmux
-  ];
-
   environment.sessionVariables = {
     # A store path works on NixOS and standalone hosts; the reference also keeps fish installed.
     EDITOR = "nvim";
