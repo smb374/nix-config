@@ -24,6 +24,11 @@ hl.monitor({
   scale = 1.5,
 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+hl.config({
+  xwayland = {
+    force_zero_scaling = true
+  }
+})
 
 hl.bind("SUPER + mouse_left", hl.dsp.layout("focus l"))
 hl.bind("SUPER + mouse_right", hl.dsp.layout("focus r"))

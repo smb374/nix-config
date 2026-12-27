@@ -147,6 +147,8 @@
     got
     yt-dlp
     mpv
+    mangohud
+    flacon
 
     # Archives
     unrar
@@ -158,6 +160,8 @@
     ripgrep
     fd
     jq
+    file
+    flac
 
     squeezelite
     efibootmgr
