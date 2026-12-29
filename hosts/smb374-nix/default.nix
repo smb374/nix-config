@@ -115,7 +115,6 @@
   services.resolved.enable = false;
   systemd.network = {
     enable = true;
-    # NetworkManager-wait-online already gates network-online.target.
     wait-online.enable = false;
     networks."40-wlp7s0" = {
       matchConfig.Name = "wlp7s0";
@@ -228,10 +227,23 @@
     "/media/videos"
   ];
   # Not openFirewall: enp8s0 has public IPv6 addresses, so accept only the local IPv4 subnets.
-  networking.firewall.extraCommands = ''
-    iptables -A nixos-fw -p tcp --dport 445 -s 192.168.1.0/24 -j nixos-fw-accept
-    iptables -A nixos-fw -p tcp --dport 445 -s 192.168.12.0/24 -j nixos-fw-accept
+  networking.firewall.extraInputRules = ''
+    ip saddr { 192.168.1.0/24, 192.168.12.0/24 } tcp dport 445 accept
   '';
+
+  networking.nftables.enable = true;
+  systemd.services.NetworkManager-wait-online.enable = false;
+
+  services.openssh = {
+    enable = true;
+    openFirewall = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+      AllowUsers = [ "poyehchen" ];
+    };
+  };
 
   system.stateVersion = "26.11";
 }
