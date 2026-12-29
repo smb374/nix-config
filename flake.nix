@@ -16,9 +16,15 @@
       url = "github:NotAShelf/Basix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Bump caelestia-shell and caelestia-dots together: the dots call the CLI's commands.
+    # The shell's own lock pins the matching CLI and lib.
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell/v2.7.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Caelestia dots: Hyprland Lua config, linked file by file into ~/.config/hypr.
     caelestia-dots = {
-      url = "github:caelestia-dots/caelestia";
+      url = "github:caelestia-dots/caelestia/530547fa2fcd744636f811255720392fd7a166c8";
       flake = false;
     };
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";

@@ -1,11 +1,5 @@
 -- Overrides for ~/.config/hypr/variables.lua (Caelestia dots); see that file for every key.
 return {
-  -- Apps
-  terminal                   = "kitty",
-  browser                    = "zen-beta",
-  editor                     = "kitty nvim",
-  audioSettings              = "pavucontrol-qt",
-
   -- Matches the dconf cursor in users/poyehchen/default.nix.
   cursorTheme                = "Vanilla-DMZ",
 

@@ -67,8 +67,6 @@ in
     yazi
     doggo
     asciinema
-    devenv
-    herdr
     gopls
     regripper
     bubblewrap
@@ -79,6 +77,17 @@ in
     zk
     hugo
     gallery-dl
+    herdr-core
+
+    # fish only reads vendor plugin dirs linked into the system profile.
+    # Outdated vi-mode test. Drop when nixpkgs#608136 is in nixos-unstable.
+    (fishPlugins.pure.overrideAttrs {
+      postPatch = ''
+        substituteInPlace tests/_pure_prompt_vimode.test.fish \
+          --replace-fail "'[N] '(set_color normal)" "'[N]'(set_color --reset)"
+      '';
+    })
+    fishPlugins.fzf-fish
   ];
 
   files = {

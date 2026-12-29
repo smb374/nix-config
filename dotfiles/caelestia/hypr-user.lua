@@ -7,12 +7,6 @@ hl.config({ general = { layout = "scrolling" } })
 -- Switch workspaces vertically, like niri, and faster than the dots' speed 5 (speed is in 100 ms units).
 hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "standard", style = "slidevert" })
 
--- The dots' kill/restart binds run `qs -c caelestia`, which the nixpkgs shell does not provide.
-hl.unbind("CTRL + SUPER + SHIFT + R")
-hl.unbind("CTRL + SUPER + ALT + R")
-hl.bind("CTRL + SUPER + SHIFT + R", hl.dsp.exec_cmd("caelestia shell -k"), { release = true })
-hl.bind("CTRL + SUPER + ALT + R", hl.dsp.exec_cmd("caelestia shell -r"), { release = true })
-
 -- The dots send only discord|equibop|vesktop to the communication workspace; add Legcord.
 -- A direct rule: the dots' tag definitions must follow every tagging, and this file loads last.
 hl.window_rule({ match = { class = "legcord" }, workspace = "special:communication" })

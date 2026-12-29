@@ -198,5 +198,40 @@
     "d /media/videos 0755 poyehchen users -"
   ];
 
+  # SMB shares for the LAN and the hotspot. Set the password once with
+  # `sudo smbpasswd -a poyehchen`; it lives in /var/lib/samba.
+  services.samba = {
+    enable = true;
+    nmbd.enable = false;
+    winbindd.enable = false;
+    settings = {
+      global = {
+        "hosts allow" = "127.0.0.1 192.168.1.0/24 192.168.12.0/24";
+        "hosts deny" = "ALL";
+        "create mask" = "0644";
+      };
+      music = {
+        path = "/media/music";
+        "valid users" = "poyehchen";
+        "read only" = false;
+      };
+      videos = {
+        path = "/media/videos";
+        "valid users" = "poyehchen";
+        "read only" = false;
+      };
+    };
+  };
+  # The mounts are nofail: without the disk, Samba would write to the NVMe root.
+  systemd.services.samba-smbd.unitConfig.RequiresMountsFor = [
+    "/media/music"
+    "/media/videos"
+  ];
+  # Not openFirewall: enp8s0 has public IPv6 addresses, so accept only the local IPv4 subnets.
+  networking.firewall.extraCommands = ''
+    iptables -A nixos-fw -p tcp --dport 445 -s 192.168.1.0/24 -j nixos-fw-accept
+    iptables -A nixos-fw -p tcp --dport 445 -s 192.168.12.0/24 -j nixos-fw-accept
+  '';
+
   system.stateVersion = "26.11";
 }

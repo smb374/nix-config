@@ -25,20 +25,31 @@ in
     # Out-of-store link: the shell's settings UI writes this file back into the repo.
     "caelestia/shell.json".source = "${dotfiles}/caelestia/shell.json";
 
-    "caelestia/cli.json".text = builtins.toJSON {
+    "caelestia/config.json".text = builtins.toJSON {
       # Basix (theming.nix) owns these outputs; the CLI only themes Hyprland and the shell.
-      theme = {
-        enableTerm = false;
-        enableGtk = false;
-        enableQt = false;
-        enableBtop = false;
+      theme.targets = {
+        terminal = false;
+        gtk = false;
+        qt = false;
+        btop = false;
       };
+      apps = {
+        terminal = [ "kitty" ];
+        browser = [ "zen-beta" ];
+        editor = [
+          "kitty"
+          "nvim"
+        ];
+        audioSettings = [ "pavucontrol-qt" ];
+      };
+    };
+
+    "caelestia/cli.json".text = builtins.toJSON {
       # The communication toggle defaults to the official client; point it at Legcord.
       toggles.communication.discord = {
         match = [ { class = "legcord"; } ];
         command = [ "legcord" ];
       };
-      # The CLI's default btop toggle launches foot, the default terminal (hypr-vars.lua).
     };
   };
 }

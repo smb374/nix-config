@@ -174,7 +174,8 @@
     traceroute
     dnsutils
     proton-vpn-cli
-    proton-vpn
+    # The Python project is named proton-vpn-gtk-app. Drop when nixpkgs#607213 is in nixos-unstable.
+    (proton-vpn.overridePythonAttrs { dontCheckPythonMetadata = true; })
     ntfs3g
     (python3.withPackages (
       pp: with pp; [
@@ -220,8 +221,8 @@
     gearlever
 
     # Commands the Caelestia dots run.
-    caelestia-shell
-    caelestia-cli
+    inputs.caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.caelestia-shell.inputs.caelestia-cli.packages.${pkgs.stdenv.hostPlatform.system}.default
     cliphist
     trash-cli
     gammastep
@@ -230,9 +231,5 @@
     podman-compose
     # ARM translation (libhoudini/libndk): run `sudo waydroid_script`.
     inputs.waydroid-script.packages.${pkgs.stdenv.hostPlatform.system}.default
-
-    # fish only reads vendor plugin dirs linked into the system profile.
-    fishPlugins.pure
-    fishPlugins.fzf-fish
   ];
 }
