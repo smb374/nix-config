@@ -39,6 +39,7 @@ hl.window_rule({
 })
 hl.window_rule({ match = { class = "gamescope" }, idle_inhibit = "focus" })
 hl.window_rule({ match = { class = "retroarch" }, idle_inhibit = "focus" })
+hl.window_rule({ match = { fullscreen = true }, idle_inhibit = "focus" })
 
 -- Screenshots with grim, replacing the dots' shell UI (its save button does not work).
 -- `pick` is shell code that sets grim's arguments with `set --`, or exits to cancel.

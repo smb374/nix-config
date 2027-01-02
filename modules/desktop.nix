@@ -78,7 +78,7 @@
   environment.variables = {
     QT_QPA_PLATFORMTHEME = "qtengine";
     NIXOS_OZONE_WL = "1";
-    PROTON_ENABLE_WAYLAND=1;
+    PROTON_ENABLE_WAYLAND = 1;
   };
   environment.etc."tmpfiles.d/tmp.conf".text = ''
     q /tmp 1777 root root 1d
@@ -105,6 +105,22 @@
     # Steam runs steamos-session-select for "Switch to Desktop". Quitting Steam ends
     # gamescope and the session, so ly shows its login screen again.
     extraPackages = [
+      (pkgs.writeShellScriptBin "gamescope-if-needed" ''
+        options=()
+        while (( $# )) && [[ $1 != -- ]]; do
+          options+=("$1")
+          shift
+        done
+        if (( $# < 2 )); then
+          echo 'Usage: gamescope-if-needed [options] -- command [args...]' >&2
+          exit 2
+        fi
+        shift
+        if [[ -n $GAMESCOPE_WAYLAND_DISPLAY ]]; then
+          exec "$@"
+        fi
+        exec gamescope "''${options[@]}" -- "$@"
+      '')
       (pkgs.writeShellScriptBin "steamos-session-select" ''
         systemctl --user stop graphical-session.target
         exec steam -shutdown
