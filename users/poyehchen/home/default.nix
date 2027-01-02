@@ -38,6 +38,7 @@ in
     nil
     nixfmt-tree
     typescript
+    clang-tools
 
     # CLI
     fzf

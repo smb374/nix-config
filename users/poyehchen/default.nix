@@ -16,7 +16,10 @@
       "wheel"
       "networkmanager"
       "i2c"
+      "input"
+      "render"
       "tss"
+      "video"
       "ydotool"
     ];
     # GUI apps: they need the system GL/Vulkan drivers, which only NixOS provides

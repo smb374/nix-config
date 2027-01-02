@@ -67,6 +67,7 @@
       libmikmod
       libogg
       libpng
+      libgbm
       libgccjit
       libglvnd
       libnotify
@@ -82,6 +83,7 @@
       libunwind
       libusb1
       libuuid
+      libv4l
       libvdpau
       libvorbis
       libvpx

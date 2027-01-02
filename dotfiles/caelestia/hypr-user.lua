@@ -33,6 +33,13 @@ hl.bind("SUPER + SHIFT + mouse_down", hl.dsp.layout("focus r"))
 hl.unbind("SUPER + SHIFT + F")
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 
+hl.window_rule({
+  match = { class = "com.libretro.RetroArch" },
+  idle_inhibit = "focus",
+})
+hl.window_rule({ match = { class = "gamescope" }, idle_inhibit = "focus" })
+hl.window_rule({ match = { class = "retroarch" }, idle_inhibit = "focus" })
+
 -- Screenshots with grim, replacing the dots' shell UI (its save button does not work).
 -- `pick` is shell code that sets grim's arguments with `set --`, or exits to cancel.
 -- Each shot is saved to ~/Pictures/Screenshots/<date>.<kind>.png and copied to the clipboard.
